@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top-header">
+        <h1>Library Management System</h1>
+        <p>Manage your library with ease</p>
+    </header>
+    <div id="authBar" class="auth-bar">
+        <div id="loginBox" class="auth-controls">
+            <input type="text" id="authUsername" placeholder="Username">
+            <input type="password" id="authPassword" placeholder="Password">
+            <select id="authRole">
+                <option value="Librarian">Librarian</option>
+                <option value="Student">Student</option>
+            </select>
+            <button type="button" id="loginBtn">Login</button>
+            <button type="button" id="registerUserBtn">Register</button>
+        </div>
+        <div id="sessionBox" class="auth-controls" style="display: none;">
+            <span id="sessionInfo">Logged in as: Guest (Librarian)</span>
+            <button type="button" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+    <div class="layout">
+        <aside class="sidebar">
+            <h2>LIBRARY</h2>
+            <nav>
+                <ul>
+                    <li><a href="#dashboard-section">Dashboard</a></li>
+                    <li><a href="#books-section">Manage Books</a></li>
+                    <li><a href="#students-section">Students</a></li>
+                    <li><a href="#issue-section">Issue Books</a></li>
+                    <li><a href="#return-section">Return Books</a></li>
+                    <li><a href="#reports-section">Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section">
+                <h2>Welcome to Our Library</h2>
+                <p>Explore books, manage students and track book records.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Books</h3>
+                        <p id="totalBooksCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Registered Students</h3>
+                        <p id="totalStudentsCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Books Issued</h3>
+                        <p id="issuedBooksCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Available Books</h3>
+                        <p id="availableBooksCount">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manage Books Section -->
+            <section id="books-section">
+                <h2>Manage Books</h2>
+
+                <h3>Add New Book</h3>
+                <form id="bookForm">
+                    <label for="bookId">Book ID:</label>
+                    <input type="text" id="bookId" placeholder="Enter Book ID" required>
+
+                    <label for="bookName">Book Name:</label>
+                    <input type="text" id="bookName" placeholder="Enter Book Name" required>
+
+                    <label for="author">Author:</label>
+                    <input type="text" id="author" placeholder="Enter Author Name" required>
+
+                    <label for="category">Category:</label>
+                    <input type="text" id="category" placeholder="Enter Category" required>
+
+                    <label for="copies">Number of Copies:</label>
+                    <input type="number" id="copies" min="1" required>
+
+                    <button type="submit">Add Book</button>
+                </form>
+
+                <h3>Book Catalogue</h3>
+                <div class="catalogue-controls">
+                    <input type="text" id="searchInput" placeholder="Search by ID, name, or author...">
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                    </select>
+                    <button type="button" id="resetFilterBtn">Reset</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book ID</th>
+                                <th>Book Name</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Copies</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookList">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students-section">
+                <h2>Students</h2>
+
+                <h3>Register Student</h3>
+                <form id="studentForm">
+                    <label for="studentId">Student ID:</label>
+                    <input type="text" id="studentId" placeholder="Enter Student ID" required>
+
+                    <label for="studentName">Student Name:</label>
+                    <input type="text" id="studentName" placeholder="Enter Student Name" required>
+
+                    <label for="department">Department / Course:</label>
+                    <input type="text" id="department" placeholder="Enter Department" required>
+
+                    <button type="submit">Add Student</button>
+                </form>
+
+                <h3>Registered Students</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentList">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Issue Books Section -->
+            <section id="issue-section">
+                <h2>Issue Books</h2>
+
+                <form id="issueForm">
+                    <label for="issueStudentId">Student ID:</label>
+                    <input type="text" id="issueStudentId" placeholder="Enter Registered Student ID" required>
+
+                    <label for="issueBookId">Book ID:</label>
+                    <input type="text" id="issueBookId" placeholder="Enter Book ID" required>
+
+                    <button type="submit">Issue Book</button>
+                </form>
+            </section>
+
+            <!-- Return Books Section -->
+            <section id="return-section">
+                <h2>Return Books & Issued Records</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Record ID</th>
+                                <th>Student ID</th>
+                                <th>Book ID</th>
+                                <th>Book Name</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="issuedList">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section">
+                <h2>Library Summary Report</h2>
+                <div class="report-box">
+                    <p><strong>Total Catalogue Titles:</strong> <span id="reportTitles">0</span></p>
+                    <p><strong>Total Book Copies:</strong> <span id="reportTotalCopies">0</span></p>
+                    <p><strong>Available Book Copies:</strong> <span id="reportAvailableCopies">0</span></p>
+                    <p><strong>Total Registered Students:</strong> <span id="reportStudents">0</span></p>
+                    <p><strong>Active Issued Books:</strong> <span id="reportActiveIssues">0</span></p>
+                    <p><strong>Returned Books Count:</strong> <span id="reportReturnedCount">0</span></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
